@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            app/requirements.txt
+            requirements-test.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r app/requirements.txt -r requirements-test.txt
+          python -m playwright install --with-deps chromium
+
+      # One command: isolated service + pytest + extraction eval. Any failure makes this step (and the job) red.
+      - name: Run all checks
+        run: bash scripts/run_all.sh
+
+      # The steps below run on success AND failure so the evidence is always published.
+      - name: Publish results summary
+        if: always()
+        run: |
+          {
+            echo "## pytest"
+            echo '```'
+            tail -n 40 test-results/pytest.txt 2>/dev/null || echo "no pytest output"
+            echo '```'
+            echo "## Extraction eval"
+            cat test-results/eval/eval-summary.md 2>/dev/null || echo "no eval summary (evaluator did not finish)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test and eval evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: minicase-test-results
+          path: test-results/
+          if-no-files-found: warn
