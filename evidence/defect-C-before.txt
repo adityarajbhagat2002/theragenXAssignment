@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_reg_001_delete_one_event_and_edit_another_keeps_siblings _________
+test_regression_events.py:20: in test_reg_001_delete_one_event_and_edit_another_keeps_siblings
+    assert saved[e1["record_id"]]["term"] == "first", "sibling event e1 was overwritten"
+E   AssertionError: sibling event e1 was overwritten
+E   assert 'second-EDITED' == 'first'
+E     
+E     - first
+E     + second-EDITED
+=========================== short test summary info ============================
+FAILED test_regression_events.py::test_reg_001_delete_one_event_and_edit_another_keeps_siblings
+1 failed in 0.08s
