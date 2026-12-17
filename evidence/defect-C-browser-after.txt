@@ -1,0 +1,10 @@
+......F.                                                                 [100%]
+=================================== FAILURES ===================================
+____________ test_ui_007_age_and_new_event_saved_together[chromium] ____________
+test_browser_workflow.py:151: in test_ui_007_age_and_new_event_saved_together
+    assert fresh["patient_age"] == 52, "age edit was silently dropped"
+E   AssertionError: age edit was silently dropped
+E   assert 40 == 52
+=========================== short test summary info ============================
+FAILED test_browser_workflow.py::test_ui_007_age_and_new_event_saved_together[chromium]
+1 failed, 7 passed in 3.92s
