@@ -4,10 +4,12 @@ Every test follows the same pattern: act in the page -> reload and reopen the ca
 assert what is displayed -> read the same case through the API -> check an untouched value survives.
 """
 
+import pytest
 from playwright.sync_api import expect
 
 from conftest import ROOT
-from pages import (assert_ui_matches_api, created_case_id, event_row, open_case, reload_and_reopen, save)
+from pages import (assert_ui_matches_api, created_case_id, event_row, open_case, reload_and_reopen,
+                   save)
 
 DOC_01 = ROOT / "documents" / "doc-01.txt"
 
@@ -135,6 +137,8 @@ def test_ui_006_edit_one_event_and_delete_another_in_one_save(page, api, reviewe
     assert_ui_matches_api(page, api_case(api, reviewer, cid))
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="Finding B: open defect, see evidence/FINDINGS.md")
 def test_ui_007_age_and_new_event_saved_together(page, api, reviewer, seed_case):
     """UI-level proof of defect B: both edits in one save must persist."""
     case = seed_case()

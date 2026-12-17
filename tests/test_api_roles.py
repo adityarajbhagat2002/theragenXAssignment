@@ -34,6 +34,8 @@ def test_role_004_reader_denied_write_routes(api, reader, method, path, body):
     assert_contract(resp, path, method)
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="Finding D: open defect, see evidence/FINDINGS.md")
 def test_role_005_reader_cannot_patch_case(api, reader, seed_case):
     case = seed_case()
     resp = api.patch(f"/cases/{case['case_id']}", reader, {"patient_age": 77})
@@ -41,6 +43,8 @@ def test_role_005_reader_cannot_patch_case(api, reader, seed_case):
     assert_contract(resp, "/cases/{case_id}", "PATCH")
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="Finding D: open defect, see evidence/FINDINGS.md")
 def test_role_006_denied_reader_patch_leaves_data_unchanged(api, reader, reviewer, seed_case):
     case = seed_case()
     api.patch(f"/cases/{case['case_id']}", reader, {"patient_age": 77})
@@ -53,6 +57,3 @@ def test_role_007_reviewer_can_patch(api, reviewer, seed_case):
     resp = api.patch(f"/cases/{case['case_id']}", reviewer, {"patient_age": 41})
     assert_contract(resp, "/cases/{case_id}", "PATCH")
     assert resp.status_code == 200 and resp.json()["patient_age"] == 41
-
-
-

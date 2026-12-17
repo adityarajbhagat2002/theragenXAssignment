@@ -1,5 +1,8 @@
 """Regression tests for saves that combine event changes with other changes.  (Risk R1)"""
 
+import pytest
+
+
 
 def test_reg_001_delete_one_event_and_edit_another_keeps_siblings(api, reviewer, seed_case):
     """Defect C. Three events e1,e2,e3. One save: edit e2 and delete e3.
@@ -23,6 +26,8 @@ def test_reg_001_delete_one_event_and_edit_another_keeps_siblings(api, reviewer,
     assert saved[e2["record_id"]]["serious"] is True
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="Finding B: open defect, see evidence/FINDINGS.md")
 def test_reg_002_age_edit_saved_together_with_new_event(api, reviewer, seed_case):
     """Defect B. Changing age and adding an event in the same save must persist both."""
     case = seed_case()

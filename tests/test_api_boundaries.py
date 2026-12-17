@@ -12,7 +12,8 @@ def _patch(api, reviewer, case_id, body):
 
 
 # --- patient_age: 0..120 inclusive (catalog.json) -------------------------------------------------
-@pytest.mark.parametrize("age", [0, 1, 119, 120])
+@pytest.mark.parametrize("age", [0, 1, 119, pytest.param(120, marks=pytest.mark.xfail(
+    strict=True, raises=AssertionError, reason="Finding A: open defect, see evidence/FINDINGS.md"))])
 def test_bound_001_age_accepted(api, reviewer, seed_case, age):
     case = seed_case()
     resp = _patch(api, reviewer, case["case_id"], {"patient_age": age})
@@ -109,4 +110,3 @@ def test_bound_011_unknown_event_id_rejected_and_nothing_changes(api, reviewer, 
         {"record_id": 999999, "term": "x", "serious": False}]})
     assert resp.status_code == 422
     assert api.get(f"/cases/{case['case_id']}", reviewer).json()["patient_age"] == 40
-

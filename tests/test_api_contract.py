@@ -1,4 +1,5 @@
 """API contract tests: status, content type and response schema from openapi.yaml.  (Risk R3)"""
+import pytest
 import json
 from pathlib import Path
 
@@ -96,6 +97,8 @@ def test_api_012_create_case_structurally_invalid_rejected_and_not_created(api, 
     assert [c["case_id"] for c in api.get("/cases", reader).json()] == before
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="Finding E1: open defect, see evidence/FINDINGS.md")
 def test_api_013_create_case_future_receipt_date_rejected_and_not_created(api, reviewer, reader):
     """Brief: an invalid supplied value returns 422 and creates no case."""
     before = [c["case_id"] for c in api.get("/cases", reader).json()]
@@ -105,7 +108,8 @@ def test_api_013_create_case_future_receipt_date_rejected_and_not_created(api, r
     assert [c["case_id"] for c in api.get("/cases", reader).json()] == before
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="Finding E2: open defect, see evidence/FINDINGS.md")
 def test_api_014_create_case_unknown_reporter_code_rejected(api, reviewer):
     resp = api.post("/cases", reviewer, make_extraction(reporter=(99, "Nobody")))
     assert resp.status_code == 422, f"got {resp.status_code}: {resp.text}"
-
