@@ -1,0 +1,124 @@
+{
+  "document": "doc-08.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "0b528852ebd8d1a74c26c9d6f46e996026be3e793d7e0072c2dfd89957c0b89d",
+  "label": {
+    "document": "doc-08.txt",
+    "receipt_date": "2026-06-25",
+    "reporter_type": 2,
+    "patient_age": 59,
+    "events": [
+      {
+        "term": "Muscle pain",
+        "serious": false,
+        "onset_date": "2026-06-05"
+      },
+      {
+        "term": "Dark urine",
+        "serious": true,
+        "onset_date": "2026-06-20"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-06-25",
+        "confidence": "Low"
+      },
+      "reporter_type": {
+        "value": 2,
+        "label": "Pharmacist",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 59,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Muscle pain",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-05-06",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Dark urine",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": true,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-06-20",
+            "confidence": "Low"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 1,
+      "wrong": 1,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": [
+    {
+      "report": "doc-08.txt",
+      "field": "onset_date",
+      "kind": "wrong",
+      "event": "Muscle pain",
+      "expected": "2026-06-05",
+      "actual": "2026-05-06"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "document": "doc-07.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "29fcbf1af541d8c0564b0e3e43bf14115e7ff55699ea3dccf7124ab9ffe527b5",
+  "label": {
+    "document": "doc-07.txt",
+    "receipt_date": "2026-04-15",
+    "reporter_type": 1,
+    "patient_age": 80,
+    "events": [
+      {
+        "term": "Fall with hip fracture",
+        "serious": true,
+        "onset_date": "2026-04-10"
+      },
+      {
+        "term": "Confusion",
+        "serious": false,
+        "onset_date": "2026-04-09"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-04-15",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 1,
+        "label": "Physician",
+        "confidence": "Low"
+      },
+      "patient_age": {
+        "value": 80,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Fall with hip fracture",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": true,
+            "confidence": "Low"
+          },
+          "onset_date": {
+            "value": "2026-04-10",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Confusion",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-04-09",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": []
+}

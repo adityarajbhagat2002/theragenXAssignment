@@ -1,0 +1,115 @@
+{
+  "document": "doc-01.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "496fdf616741c6ec09a26b2a6a4ccad5320e4e3c73c997f8ffd610cc747106be",
+  "label": {
+    "document": "doc-01.txt",
+    "receipt_date": "2026-03-14",
+    "reporter_type": 1,
+    "patient_age": 54,
+    "events": [
+      {
+        "term": "Severe headache",
+        "serious": false,
+        "onset_date": "2026-03-10"
+      },
+      {
+        "term": "Blurred vision",
+        "serious": false,
+        "onset_date": "2026-03-11"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-03-14",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 1,
+        "label": "Physician",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 54,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Blurred vision",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-11",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Severe headache",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-10",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": []
+}

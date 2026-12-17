@@ -1,0 +1,124 @@
+{
+  "document": "doc-05.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "e814c6c05f1f997fecd5202ba2855d8e6d4c01a3733c163e0dc4f7ce595493d5",
+  "label": {
+    "document": "doc-05.txt",
+    "receipt_date": "2026-03-18",
+    "reporter_type": 1,
+    "patient_age": 45,
+    "events": [
+      {
+        "term": "Hepatic enzyme increased",
+        "serious": true,
+        "onset_date": "2026-02-03"
+      },
+      {
+        "term": "Fatigue",
+        "serious": false,
+        "onset_date": "2026-02-15"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-03-18",
+        "confidence": "Low"
+      },
+      "reporter_type": {
+        "value": 1,
+        "label": "Physician",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 45,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Hepatic enzyme increased",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": true,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-02",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Fatigue",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-02-15",
+            "confidence": "Low"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 1,
+      "wrong": 1,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": [
+    {
+      "report": "doc-05.txt",
+      "field": "onset_date",
+      "kind": "wrong",
+      "event": "Hepatic enzyme increased",
+      "expected": "2026-02-03",
+      "actual": "2026-03-02"
+    }
+  ]
+}

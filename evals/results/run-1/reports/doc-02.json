@@ -1,0 +1,115 @@
+{
+  "document": "doc-02.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "7f5a1c6d8ce27508942c842dbcf847397f0b983271504c9569353564b6eae0da",
+  "label": {
+    "document": "doc-02.txt",
+    "receipt_date": "2026-02-02",
+    "reporter_type": 2,
+    "patient_age": 67,
+    "events": [
+      {
+        "term": "Nausea",
+        "serious": false,
+        "onset_date": "2026-01-28"
+      },
+      {
+        "term": "Dizziness",
+        "serious": false,
+        "onset_date": "2026-01-29"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-02-02",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 2,
+        "label": "Pharmacist",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 67,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Dizziness",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-01-29",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Nausea",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-01-28",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": []
+}

@@ -1,0 +1,134 @@
+{
+  "document": "doc-10.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "d1ba1a1fe7f78ca9c294b21add26c4b28799b304e099aee6b9c900382435216e",
+  "label": {
+    "document": "doc-10.txt",
+    "receipt_date": "2026-03-03",
+    "reporter_type": 1,
+    "patient_age": 62,
+    "events": [
+      {
+        "term": "Rash (maculopapular) on arms & legs",
+        "serious": false,
+        "onset_date": "2026-03-01"
+      },
+      {
+        "term": "Fever",
+        "serious": false,
+        "onset_date": "2026-03-01"
+      },
+      {
+        "term": "Low blood pressure",
+        "serious": true,
+        "onset_date": "2026-03-02"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-03-03",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 1,
+        "label": "Physician",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 62,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Fever",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-01",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Rash (maculopapular) on arms & legs",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-01",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Low blood pressure",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": true,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-02",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 3,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 3,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 3,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": []
+}

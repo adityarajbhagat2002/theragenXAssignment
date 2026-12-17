@@ -1,0 +1,115 @@
+{
+  "document": "doc-03.txt",
+  "endpoint": "POST /extract",
+  "input_sha256": "d92b60ed0545c3bb68bb849170b7df3ed8de5881e9e924c7a62488b0bea31dbc",
+  "label": {
+    "document": "doc-03.txt",
+    "receipt_date": "2026-04-22",
+    "reporter_type": 3,
+    "patient_age": 71,
+    "events": [
+      {
+        "term": "Shortness of breath",
+        "serious": true,
+        "onset_date": "2026-04-18"
+      },
+      {
+        "term": "Ankle swelling",
+        "serious": false,
+        "onset_date": "2026-04-15"
+      }
+    ]
+  },
+  "response": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-04-22",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 3,
+        "label": "Other Health Professional",
+        "confidence": "Low"
+      },
+      "patient_age": {
+        "value": 71,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Ankle swelling",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-04-15",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Shortness of breath",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": null,
+            "confidence": "Low"
+          },
+          "onset_date": {
+            "value": "2026-04-18",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "receipt_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "reporter_type": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "patient_age": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "term": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    },
+    "serious": {
+      "correct": 1,
+      "wrong": 0,
+      "missing": 1,
+      "extra": 0,
+      "absent": 0
+    },
+    "onset_date": {
+      "correct": 2,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "absent": 0
+    }
+  },
+  "high_confidence_errors": []
+}
